@@ -300,6 +300,32 @@ func TestUnknownAndTruncated(t *testing.T) {
 	}
 }
 
+// TestAC3ReservedCodes decodes dac3 and dec3 boxes with reserved sample rate and bitrate codes, whose Info lines
+// made mp4ff before v0.65.0 panic, and a dac3 box that is too short.
+func TestAC3ReservedCodes(t *testing.T) {
+	box := func(typ string, payload ...byte) []byte {
+		b := binary.BigEndian.AppendUint32(nil, uint32(8+len(payload)))
+		return append(append(b, typ...), payload...)
+	}
+	var data []byte
+	data = append(data, box("dac3", 0xc0, 0x00, 0x00)...)             // fscod 3
+	data = append(data, box("dac3", 0x00, 0x03, 0xe0)...)             // bit_rate_code 31
+	data = append(data, box("dec3", 0x00, 0x00, 0xc0, 0x00, 0x00)...) // fscod 3 in substream 0
+	data = append(data, box("dac3", 0x00)...)                         // 1 byte, not 3
+	tr := Decode(bytes.NewReader(data), int64(len(data)), "")
+	if len(tr.Boxes) != 4 {
+		t.Fatalf("%d boxes, want 4", len(tr.Boxes))
+	}
+	for i, n := range tr.Boxes[:3] {
+		if n.Err != nil || len(n.Info) < 2 {
+			t.Errorf("box %d: Err = %v, Info = %q", i, n.Err, n.Info)
+		}
+	}
+	if tr.Boxes[3].Err == nil {
+		t.Error("no error for a dac3 box of 1 byte")
+	}
+}
+
 func TestParseQueryErrors(t *testing.T) {
 	for _, query := range []string{"@x", "pos:", "size>x", "hex:zz", "hex:", "is:big", "-hex:00"} {
 		if _, err := ParseQuery(query); err == nil {

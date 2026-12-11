@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- mp4ff v0.65.0: `dac3` and `dec3` boxes with reserved sample rate or bitrate codes no longer crash mp4lens, and
+  a `dac3` box shorter than 3 bytes is marked as a decode error
+
 ## [0.4.0] - 2026-11-24
 
 ### Added
