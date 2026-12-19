@@ -8,7 +8,7 @@
 [![license](https://img.shields.io/github/license/Eyevinn/mp4lens.svg)](https://github.com/Eyevinn/mp4lens/blob/main/LICENSE)
 
 **Try it in your browser at <https://mp4lens.pages.osaas.io/>**. Files are decoded on your own computer and are
-never uploaded. The page is hosted on [Eyevinn Open Source Cloud](https://www.osaas.io).
+never uploaded. The page is hosted on [Eyevinn Open Source Cloud](https://www.liivo.ai/).
 
 Look inside MP4 and QuickTime files, and HEIF, HEIC and AVIF images: the box tree with the position and size of every box, the fields and bytes
 of each box, where in the bytes each field is, the structures inside boxes such as parameter sets, SEI messages
@@ -314,7 +314,7 @@ Read our blogs and articles here:
 
 - [Developer blogs](https://dev.to/video)
 - [Medium](https://eyevinntechnology.medium.com)
-- [OSC](https://www.osaas.io)
+- [OSC](https://www.liivo.ai/)
 - [LinkedIn](https://www.linkedin.com/company/eyevinn/)
 
 Want to know more about Eyevinn? Contact us at info@eyevinn.se!
